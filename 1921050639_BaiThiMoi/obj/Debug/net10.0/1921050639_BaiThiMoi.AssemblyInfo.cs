@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("1921050639_BaiThiMoi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9dce1d88d07013f3ce411cb8067270ce1bc6029c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f29fcfe1f2d17a795c2d714e7914483266cacd2e")]
 [assembly: System.Reflection.AssemblyProductAttribute("1921050639_BaiThiMoi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("1921050639_BaiThiMoi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

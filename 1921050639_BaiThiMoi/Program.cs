@@ -43,7 +43,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=SinhVien}/{action=Index}/{id?}")
+    pattern: "{controller=KetQuaThi}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 await IdentitySeeder.SeedAsync(app.Services, app.Configuration);
