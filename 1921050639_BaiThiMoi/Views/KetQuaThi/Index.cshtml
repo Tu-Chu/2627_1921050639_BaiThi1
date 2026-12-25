@@ -1,0 +1,77 @@
+@model IReadOnlyList<KetQuaThi>
+@{
+    ViewData["Title"] = "Kết quả thi";
+    var thresholds = (IReadOnlyDictionary<LoaiChungChi, decimal>)ViewBag.Thresholds;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-1">Kết quả thi tiếng Anh</h1>
+        <span class="text-secondary">@Model.Count kết quả</span>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">+ Nhập kết quả</a>
+</div>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success py-2">@message</div>
+}
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Tìm mã sinh viên hoặc họ tên" />
+    </div>
+    <div class="col-md-3">
+        <select name="loai" class="form-select">
+            <option value="">Tất cả chứng chỉ</option>
+            @foreach (var type in Enum.GetValues<LoaiChungChi>())
+            {
+                <option value="@type" selected="@(ViewData["Loai"]?.ToString() == type.ToString())">@type</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="trangThai" class="form-select">
+            <option value="">Tất cả trạng thái</option>
+            <option value="Dat" selected="@(ViewData["TrangThai"]?.ToString() == "Dat")">Đạt</option>
+            <option value="ChuaDat" selected="@(ViewData["TrangThai"]?.ToString() == "ChuaDat")">Chưa đạt</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-outline-primary">Tra cứu</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+            <tr><th>Sinh viên</th><th>Kỳ thi / chứng chỉ</th><th>Ngày thi</th><th>Địa điểm</th><th>Điểm</th><th>Chuẩn</th><th>Trạng thái</th><th></th></tr>
+        </thead>
+        <tbody>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="8" class="text-center text-secondary py-4">Chưa có kết quả phù hợp.</td></tr>
+        }
+        @foreach (var result in Model)
+        {
+            var threshold = thresholds[result.KyThi.LoaiChungChi];
+            var passed = result.Diem >= threshold;
+            <tr>
+                <td>@result.SinhVien.HoTen <span class="d-block small text-secondary">@result.SinhVien.MaSinhVien</span></td>
+                <td>@result.KyThi.TenKyThi <span class="badge text-bg-light border">@result.KyThi.LoaiChungChi</span></td>
+                <td>@result.KyThi.NgayThi.ToString("dd/MM/yyyy")</td>
+                <td>@result.KyThi.DiaDiem</td>
+                <td class="fw-semibold">@result.Diem.ToString("0.##")</td>
+                <td>@threshold.ToString("0.##")</td>
+                <td><span class="badge @(passed ? "text-bg-success" : "text-bg-danger")">@(passed ? "Đạt" : "Chưa đạt")</span></td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Details" asp-route-id="@result.KetQuaThiId" class="btn btn-sm btn-outline-secondary">Xem</a>
+                    <a asp-action="Edit" asp-route-id="@result.KetQuaThiId" class="btn btn-sm btn-outline-primary">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@result.KetQuaThiId" class="btn btn-sm btn-outline-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

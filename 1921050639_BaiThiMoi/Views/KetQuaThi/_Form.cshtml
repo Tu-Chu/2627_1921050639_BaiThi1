@@ -1,0 +1,26 @@
+@model KetQuaThi
+
+<form asp-action="@ViewData["FormAction"]" asp-route-id="@Model.KetQuaThiId" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="SinhVienId" class="form-label"></label>
+        <select asp-for="SinhVienId" asp-items="ViewBag.SinhVienOptions" class="form-select">
+            <option value="">-- Chọn sinh viên --</option>
+        </select>
+        <span asp-validation-for="SinhVienId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="KyThiId" class="form-label"></label>
+        <select asp-for="KyThiId" asp-items="ViewBag.KyThiOptions" class="form-select">
+            <option value="">-- Chọn kỳ thi --</option>
+        </select>
+        <span asp-validation-for="KyThiId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Diem" class="form-label"></label>
+        <input asp-for="Diem" type="number" min="0" max="1000" step="0.01" class="form-control" />
+        <span asp-validation-for="Diem" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Lưu kết quả</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+</form>

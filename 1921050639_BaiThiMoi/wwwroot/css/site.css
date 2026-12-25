@@ -19,6 +19,36 @@ html {
 
 body {
   margin-bottom: 60px;
+  background: #f7f9fc;
+}
+
+.auth-page {
+  display: grid;
+  min-height: calc(100vh - 180px);
+  place-items: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #eef5ff, #f8fafc 55%, #e9f4f1);
+}
+
+.auth-card {
+  width: min(100%, 430px);
+  padding: 2rem;
+  border: 1px solid #e1e7ef;
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem rgba(23, 45, 70, .08);
+}
+
+.auth-mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  margin-bottom: 1.25rem;
+  border-radius: .65rem;
+  color: #fff;
+  background: #185e57;
+  font-weight: 700;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

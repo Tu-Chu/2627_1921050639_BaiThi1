@@ -1,0 +1,34 @@
+@model SinhVien
+
+<form asp-action="@ViewData["FormAction"]" asp-route-id="@Model.SinhVienId" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="MaSinhVien" class="form-label"></label>
+        <input asp-for="MaSinhVien" class="form-control" />
+        <span asp-validation-for="MaSinhVien" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="HoTen" class="form-label"></label>
+        <input asp-for="HoTen" class="form-control" />
+        <span asp-validation-for="HoTen" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Lop" class="form-label"></label>
+            <input asp-for="Lop" class="form-control" />
+            <span asp-validation-for="Lop" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Khoa" class="form-label"></label>
+            <input asp-for="Khoa" class="form-control" />
+            <span asp-validation-for="Khoa" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Lưu</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+</form>

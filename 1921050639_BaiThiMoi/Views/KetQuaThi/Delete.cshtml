@@ -1,0 +1,11 @@
+@model KetQuaThi
+@{
+    ViewData["Title"] = "Xóa kết quả";
+}
+<h1 class="h3 mb-3">Xóa kết quả thi</h1>
+<p>Xóa kết quả của <strong>@Model.SinhVien.HoTen</strong> cho kỳ thi <strong>@Model.KyThi.TenKyThi</strong>?</p>
+<p class="text-secondary">@Model.KyThi.LoaiChungChi · @Model.KyThi.NgayThi.ToString("dd/MM/yyyy") · @Model.Diem.ToString("0.##") điểm</p>
+<form asp-action="Delete" asp-route-id="@Model.KetQuaThiId" method="post">
+    <button type="submit" class="btn btn-danger">Xóa kết quả</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+</form>

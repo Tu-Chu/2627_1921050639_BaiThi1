@@ -1,0 +1,10 @@
+@model KetQuaThi
+@{
+    ViewData["Title"] = "Sửa kết quả";
+    ViewData["FormAction"] = "Edit";
+}
+<h1 class="h3 mb-3">Sửa kết quả thi</h1>
+<div class="col-lg-7">
+    <partial name="_Form" model="Model" />
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

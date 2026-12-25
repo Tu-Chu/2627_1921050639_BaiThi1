@@ -1,0 +1,10 @@
+@model KyThi
+@{
+    ViewData["Title"] = "Xóa kỳ thi";
+}
+<h1 class="h3 mb-3">Xóa kỳ thi</h1>
+<p>Bạn có chắc muốn xóa kỳ thi <strong>@Model.TenKyThi</strong> (@Model.LoaiChungChi, @Model.NgayThi.ToString("dd/MM/yyyy"))?</p>
+<form asp-action="Delete" asp-route-id="@Model.KyThiId" method="post">
+    <button type="submit" class="btn btn-danger">Xóa kỳ thi</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+</form>

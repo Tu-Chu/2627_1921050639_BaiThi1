@@ -1,0 +1,11 @@
+@model KetQuaThi
+@{
+    ViewData["Title"] = "Nhập kết quả";
+    ViewData["FormAction"] = "Create";
+}
+<h1 class="h3 mb-3">Nhập kết quả thi</h1>
+<p class="text-secondary">Chứng chỉ và ngày thi được lấy theo kỳ thi đã chọn.</p>
+<div class="col-lg-7">
+    <partial name="_Form" model="Model" />
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

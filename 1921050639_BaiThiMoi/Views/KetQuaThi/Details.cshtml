@@ -1,0 +1,18 @@
+@model KetQuaThi
+@{
+    ViewData["Title"] = "Chi tiết kết quả";
+    var threshold = (decimal)ViewBag.Threshold;
+    var passed = Model.Diem >= threshold;
+}
+<h1 class="h3 mb-3">Chi tiết kết quả</h1>
+<dl class="row">
+    <dt class="col-sm-3">Sinh viên</dt><dd class="col-sm-9">@Model.SinhVien.HoTen (@Model.SinhVien.MaSinhVien)</dd>
+    <dt class="col-sm-3">Kỳ thi</dt><dd class="col-sm-9">@Model.KyThi.TenKyThi</dd>
+    <dt class="col-sm-3">Chứng chỉ</dt><dd class="col-sm-9">@Model.KyThi.LoaiChungChi</dd>
+    <dt class="col-sm-3">Ngày thi</dt><dd class="col-sm-9">@Model.KyThi.NgayThi.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Địa điểm</dt><dd class="col-sm-9">@Model.KyThi.DiaDiem</dd>
+    <dt class="col-sm-3">Điểm</dt><dd class="col-sm-9">@Model.Diem.ToString("0.##") / chuẩn @threshold.ToString("0.##")</dd>
+    <dt class="col-sm-3">Trạng thái</dt><dd class="col-sm-9"><span class="badge @(passed ? "text-bg-success" : "text-bg-danger")">@(passed ? "Đạt" : "Chưa đạt")</span></dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.KetQuaThiId" class="btn btn-primary">Sửa</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Danh sách</a>

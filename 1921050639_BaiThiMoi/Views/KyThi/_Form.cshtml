@@ -1,0 +1,29 @@
+@model KyThi
+
+<form asp-action="@ViewData["FormAction"]" asp-route-id="@Model.KyThiId" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="TenKyThi" class="form-label"></label>
+        <input asp-for="TenKyThi" class="form-control" placeholder="Ví dụ: TOEIC học kỳ 1" />
+        <span asp-validation-for="TenKyThi" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LoaiChungChi" class="form-label"></label>
+        <select asp-for="LoaiChungChi" asp-items="Html.GetEnumSelectList<LoaiChungChi>()" class="form-select">
+            <option value="">-- Chọn chứng chỉ --</option>
+        </select>
+        <span asp-validation-for="LoaiChungChi" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="NgayThi" class="form-label"></label>
+        <input asp-for="NgayThi" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+        <span asp-validation-for="NgayThi" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DiaDiem" class="form-label"></label>
+        <input asp-for="DiaDiem" class="form-control" placeholder="Địa điểm thi" />
+        <span asp-validation-for="DiaDiem" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Lưu kỳ thi</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+</form>

@@ -1,0 +1,10 @@
+@model SinhVien
+@{
+    ViewData["Title"] = "Thêm sinh viên";
+    ViewData["FormAction"] = "Create";
+}
+<h1 class="h3 mb-3">Thêm sinh viên</h1>
+<div class="col-lg-7">
+    <partial name="_Form" model="Model" />
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
